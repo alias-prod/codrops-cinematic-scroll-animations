@@ -91,7 +91,7 @@ export function CylinderCarousel() {
 
     const dimensions = getResponsiveDimensions();
 
-    const cameraOptions: any = { fov: dimensions.fov };
+    const cameraOptions: { fov: number; aspect?: number } = { fov: dimensions.fov };
     if (dimensions.isMobile) {
       cameraOptions.aspect = window.innerWidth / window.innerHeight; // Solo en mobile
     }

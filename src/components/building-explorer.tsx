@@ -30,7 +30,7 @@ type Piece = {
   color: string;
   level: number;
 };
-function Tower({
+export function Tower({
   floor,
   choose,
 }: {
@@ -137,7 +137,7 @@ function Tower({
     pieces.forEach((p, i) => {
       m.makeScale(p.w, p.h, p.d).setPosition(p.x, p.y, p.z);
       ref.current.setMatrixAt(i, m);
-      ref.current.setColorAt(i, c.set(p.level === floor ? "#c89848" : p.color));
+      ref.current.setColorAt(i, c.set(floor > 0 && p.level === floor ? "#c89848" : p.color));
     });
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
@@ -183,7 +183,7 @@ function Waterfront() {
     </>
   );
 }
-class SceneGuard extends Component<
+export class SceneGuard extends Component<
   { children: ReactNode; fallback: ReactNode },
   { failed: boolean }
 > {

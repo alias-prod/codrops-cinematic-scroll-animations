@@ -1,17 +1,14 @@
 import "./App.css";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Bookmark,
-  Box,
   Building2,
   CalendarDays,
   Compass,
   Layers3,
-  MapPin,
   Menu,
   Wallet,
   Waves,
@@ -20,11 +17,11 @@ import {
 import { project, layouts, views, readSelection } from "./lib/residences";
 import { ResidenceStudio, SelectionBrief } from "./components/residence-studio";
 import { ShowroomDialog } from "./components/showroom-dialog";
+import { TowerTour } from "./components/tower-tour";
 const BuildingExplorer = lazy(() => import("./components/building-explorer"));
 
 export default function App() {
   const [selection, setSelection] = useState(readSelection);
-  const [view, setView] = useState(0);
   const [panel, setPanel] = useState<"model" | "brief" | "gallery" | null>(
     null,
   );
@@ -131,69 +128,7 @@ export default function App() {
         </div>
       </header>
       <main>
-        <section
-          id="overview"
-          className={"hero slide-" + view}
-          aria-label="Development overview"
-        >
-          <picture key={view}>
-            {view === 0 && project.exterior === "/img/solaya-exterior.webp" && (
-              <source
-                media="(min-width: 1000px)"
-                srcSet="/img/solaya-panorama.webp"
-              />
-            )}
-            <img
-              className="hero-image"
-              src={views[view].src}
-              alt={views[view].alt}
-              fetchPriority="high"
-            />
-          </picture>
-          <div className="hero-wash" />
-          <div className="hero-body">
-            <div className="eyebrow location">
-              <MapPin size={15} />
-              {project.district} <span>/</span> Concept showroom
-            </div>
-            <h1>
-              {project.title}
-              <br />
-              <em>Residences</em>
-            </h1>
-            <p>{project.introduction}</p>
-            <div className="hero-actions">
-              <button className="primary-button" onClick={() => go("studio")}>
-                Explore residences <ArrowRight size={18} />
-              </button>
-              <button className="text-button" onClick={() => setPanel("model")}>
-                <Box size={18} /> Explore in 3D
-              </button>
-            </div>
-          </div>
-          <div className="hero-bottom">
-            <button className="discover" onClick={() => go("studio")}>
-              <ArrowDown size={15} /> Discover the project
-            </button>
-            <div className="view-switcher" aria-label="Architectural views">
-              <button
-                aria-label="Previous architectural view"
-                onClick={() => setView((view + 2) % 3)}
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <span aria-live="polite">
-                <b>0{view + 1}</b> / 03 <i /> {views[view].title}
-              </span>
-              <button
-                aria-label="Next architectural view"
-                onClick={() => setView((view + 1) % 3)}
-              >
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-        </section>
+        <TowerTour onStudio={() => go("studio")} />
         <section className="facts" aria-label="Illustrative development facts">
           {stats.map(({ Icon, label, value }) => (
             <div className="fact" key={label}>
