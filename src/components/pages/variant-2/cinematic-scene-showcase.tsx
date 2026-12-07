@@ -88,6 +88,13 @@ export default function CinematicSceneShowcase() {
   const targetAnimRef = useRef({ x: 0, y: 15, z: 0 });
   const rotationAnimRef = useRef({ useRotation: false });
   const [isLoading, setIsLoading] = useState(true);
+  const [hasWebGL, setHasWebGL] = useState(false);
+
+  useEffect(() => {
+    const context = document.createElement('canvas').getContext('webgl2');
+    setHasWebGL(Boolean(context));
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+  }, []);
   const splitInstancesRef = useRef<SplitText[]>([]);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const progressTextRef = useRef<HTMLSpanElement>(null);
@@ -271,7 +278,8 @@ export default function CinematicSceneShowcase() {
         ]}
       />
       <div className="fixed inset-0 w-full h-svh z-0">
-        <Canvas
+        {!hasWebGL && <img src="./img/img1.webp" alt="" className="w-full h-full object-cover opacity-50" />}
+        {hasWebGL && <Canvas
           gl={{
             antialias: true,
             alpha: false,
@@ -281,7 +289,7 @@ export default function CinematicSceneShowcase() {
           style={{ background: '#0a0a0a' }}
         >
           <Scene cameraAnimRef={cameraAnimRef} targetAnimRef={targetAnimRef} />
-        </Canvas>
+        </Canvas>}
       </div>
 
       <div className="fixed left-6 top-1/2 -translate-y-1/2 z-40 pointer-events-none">

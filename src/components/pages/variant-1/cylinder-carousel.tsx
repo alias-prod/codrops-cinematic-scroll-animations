@@ -91,7 +91,7 @@ export function CylinderCarousel() {
 
     const dimensions = getResponsiveDimensions();
 
-    const cameraOptions: any = { fov: dimensions.fov };
+    const cameraOptions: { fov: number; aspect?: number } = { fov: dimensions.fov };
     if (dimensions.isMobile) {
       cameraOptions.aspect = window.innerWidth / window.innerHeight; // Solo en mobile
     }
@@ -124,6 +124,8 @@ export function CylinderCarousel() {
     canvas.width = Math.floor(totalWidthOriginal * scale);
     canvas.height = Math.floor(heightOriginal * scale);
 
+    let disposed = false;
+    let frame = 0;
     let loadedImages = 0;
     const imageElements: HTMLImageElement[] = [];
 
@@ -183,6 +185,7 @@ export function CylinderCarousel() {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
+        if (disposed) return;
         imageElements[index] = img;
         loadedImages++;
 
@@ -364,7 +367,7 @@ export function CylinderCarousel() {
           window.addEventListener('resize', handleResize);
 
           const animate = () => {
-            requestAnimationFrame(animate);
+            frame = requestAnimationFrame(animate);
 
             camera.position.set(cameraAnimRef.current.x, cameraAnimRef.current.y, cameraAnimRef.current.z);
             camera.lookAt([0, 0, 0]);
@@ -427,6 +430,9 @@ export function CylinderCarousel() {
     });
 
     return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      particlesRef.current = [];
       window.removeEventListener('resize', handleResize);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
       smoother.kill();
