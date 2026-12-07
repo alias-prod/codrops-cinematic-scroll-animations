@@ -61,7 +61,7 @@ function WindowBands() {
     invalidate();
   }, [texture, invalidate]);
   return <instancedMesh ref={ref} args={[undefined, undefined, project.levels]}>
-    <boxGeometry /><meshBasicMaterial map={texture} />
+    <boxGeometry /><meshBasicMaterial map={texture} color="#ffdaab" />
   </instancedMesh>;
 }
 
