@@ -59,6 +59,7 @@ export default defineConfig({
     host: true,
     port: 5173,
     allowedHosts: [
+      "sb-6ur5qi2qt00d.vercel.run",
       "de2f3d5149df.ngrok-free.app",
       "workspace-iqtkxi1r-9f7952035d1a70ce.v0.build",
     ],
