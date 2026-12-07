@@ -38,6 +38,9 @@
 .tour-storey .front { transform: translateZ(calc(var(--d) / 2)); }
 .tour-storey .back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
 .tour-storey .east, .tour-storey .west { width: var(--d); left: calc((var(--w) - var(--d)) / 2); filter: brightness(.92); }
+.tour-storey.setback i:not(.roof) { background-color: #fff0cf; }
+.tour-storey.setback .front, .tour-storey.setback .back { filter: brightness(1.86); }
+.tour-storey.setback .east, .tour-storey.setback .west { filter: brightness(1.4); }
 .tour-storey .east { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
 .tour-storey .west { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
 .tour-storey .roof { height: var(--d); background: #857d72; transform-origin: 50% 0; transform: translateZ(calc(var(--d) / -2)) rotateX(90deg); }

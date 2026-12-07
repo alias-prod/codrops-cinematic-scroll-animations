@@ -53,7 +53,8 @@ function WindowBands() {
       matrix.makeScale(penthouse ? 7.02 : 8.02, .93, penthouse ? 4.32 : 5.12);
       matrix.setPosition(0, 2.27 + i * 1.02, 0);
       ref.current.setMatrixAt(i, matrix);
-      ref.current.setColorAt(i, tint.setScalar(.98 + .57 * (.5 + .5 * Math.sin(i * 2.41))));
+      const brightness = penthouse ? 3.4 : .98 + .57 * (.5 + .5 * Math.sin(i * 2.41));
+      ref.current.setColorAt(i, tint.setScalar(brightness));
     }
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
