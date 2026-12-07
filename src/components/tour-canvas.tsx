@@ -53,7 +53,7 @@ function WindowBands() {
       matrix.makeScale(penthouse ? 7.02 : 8.02, .93, penthouse ? 4.32 : 5.12);
       matrix.setPosition(0, 2.27 + i * 1.02, 0);
       ref.current.setMatrixAt(i, matrix);
-      ref.current.setColorAt(i, tint.setScalar(.62 + .38 * (.5 + .5 * Math.sin(i * 2.41))));
+      ref.current.setColorAt(i, tint.setScalar(.98 + .57 * (.5 + .5 * Math.sin(i * 2.41))));
     }
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
@@ -71,9 +71,9 @@ export default function TourCanvas({ rig }: Props) {
       onCreated={({ gl }) => gl.domElement.addEventListener('webglcontextlost', () => { gl.domElement.style.visibility = 'hidden'; }, { once: true })}>
       <color attach="background" args={['#0a0a0a']} />
       <fog attach="fog" args={['#0a0a0a', 40, 103]} />
-      <hemisphereLight args={['#c3cfce', '#171617', .52]} />
-      <directionalLight position={[-18, 28, 18]} color="#ffe5bf" intensity={2.1} />
-      <directionalLight position={[12, 13, -8]} color="#c5e1ed" intensity={1.2} />
+      <hemisphereLight args={['#dce5e4', '#6b6055', 1.45]} />
+      <directionalLight position={[-18, 28, 18]} color="#ffe5bf" intensity={3.4} />
+      <directionalLight position={[12, 13, -8]} color="#c5e1ed" intensity={2} />
       <Camera rig={rig} />
       <Tower floor={0} choose={noSelection} />
       <Suspense fallback={null}><WindowBands /></Suspense>

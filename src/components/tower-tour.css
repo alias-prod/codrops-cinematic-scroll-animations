@@ -34,9 +34,10 @@
 .tour-storey.setback { transform: scale3d(.88, 1, .88); }
 .tour-storey i { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; background: url('/img/solaya-bays.webp') center / 100% 100%; border-bottom: max(2px, .5svh) solid #c8bcab; border-top: 1px solid #62594b; }
 .tour-storey:nth-child(3n) i { background-position-x: 60%; background-size: 155% 100%; }
+.tour-storey .front, .tour-storey .back { filter: brightness(1.24); }
 .tour-storey .front { transform: translateZ(calc(var(--d) / 2)); }
 .tour-storey .back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.tour-storey .east, .tour-storey .west { width: var(--d); left: calc((var(--w) - var(--d)) / 2); filter: brightness(.65); }
+.tour-storey .east, .tour-storey .west { width: var(--d); left: calc((var(--w) - var(--d)) / 2); filter: brightness(.92); }
 .tour-storey .east { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
 .tour-storey .west { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
 .tour-storey .roof { height: var(--d); background: #857d72; transform-origin: 50% 0; transform: translateZ(calc(var(--d) / -2)) rotateX(90deg); }
